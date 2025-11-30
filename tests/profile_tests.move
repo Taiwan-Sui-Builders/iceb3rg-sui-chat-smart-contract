@@ -46,7 +46,6 @@ module chat_platform::profile_tests {
     public fun setup_test_with_profiles(scenario: &mut Scenario, clock: &Clock) {
         // Create profile for USER1
         ts::next_tx(scenario, USER1);
-            setup_test(scenario);
         {
             let mut registry = ts::take_shared<ProfileRegistry>(scenario);
             let config = ts::take_shared<AppConfig>(scenario);

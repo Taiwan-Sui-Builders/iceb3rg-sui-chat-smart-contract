@@ -51,7 +51,7 @@ module chat_platform::profile {
         let publisher = package::claim(otw, ctx);
         let keys = vector[
             b"name".to_string(),
-            b"avatar".to_string(),
+            b"image_url".to_string(),
             b"created_at".to_string(),
         ];
         let values = vector[

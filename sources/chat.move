@@ -155,6 +155,31 @@ module chat_platform::chat {
         vector::push_back(&mut invitee_index.chat_ids, object::uid_to_inner(&chat.id));
     }
 
+    /// Invite a user to a public chat.
+    #[allow(lint(public_entry))]
+    public entry fun invite_to_public_chat (
+        config: &AppConfig,
+        chat: &mut ChatRoom,
+        invitee_index: &mut UserChatIndex,
+        ctx: &mut TxContext
+    ) {
+        config::check_version(config);
+        let sender = ctx.sender();
+
+        assert!(!chat.is_encrypted, EIsEncrypted);
+        
+        assert!(vec_set::contains(&chat.members, &sender), ENotMember);
+        
+        let invitee = invitee_index.owner;
+        assert!(!vec_set::contains(&invitee_index.blocked, &sender), EBlocked);
+        assert!(!vec_set::contains(&chat.members, &invitee), EAlreadyMember);
+
+        vec_set::insert(&mut chat.members, invitee); // Add invitee to chat members
+
+        // Add chat ID to invitee's index (Shared object allows this!)
+        vector::push_back(&mut invitee_index.chat_ids, object::uid_to_inner(&chat.id));
+    }
+
     /// Leave a chat room.
     #[allow(lint(public_entry))]
     public entry fun leave_chat(
