@@ -32,6 +32,7 @@ module chat_platform::config {
     }
 
     /// Updates the protocol version. Only Admin can call this.
+    #[allow(lint(public_entry))]
     public entry fun set_version(
         _: &AdminCap, 
         config: &mut AppConfig, 
@@ -43,5 +44,12 @@ module chat_platform::config {
     /// Checks if the version is correct. Called by other modules.
     public fun check_version(config: &AppConfig) {
         assert!(config.version == VERSION, EWrongVersion);
+    }
+
+
+    /// Test Function
+    #[test_only]
+    public entry fun init_for_testing(ctx: &mut TxContext) {
+        init(ctx);
     }
 }

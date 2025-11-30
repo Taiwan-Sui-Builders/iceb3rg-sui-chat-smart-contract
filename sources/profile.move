@@ -68,6 +68,7 @@ module chat_platform::profile {
     }
 
     /// Create a new profile.
+    #[allow(lint(public_entry))]
     public entry fun create_profile(
         config: &AppConfig,
         registry: &mut ProfileRegistry,
@@ -102,6 +103,7 @@ module chat_platform::profile {
     }
 
     /// Update mutable fields in profile struct (display name, avatar, public_key) of the profile.
+    #[allow(lint(public_entry))]
     public entry fun update_profile(
         config: &AppConfig,
         profile: &mut Profile,
@@ -118,6 +120,7 @@ module chat_platform::profile {
     }
 
     /// Set bio description in profile.
+    #[allow(lint(public_entry))]
     public entry fun set_bio(
         config: &AppConfig,
         profile: &mut Profile,
@@ -135,6 +138,7 @@ module chat_platform::profile {
     }
 
     /// Set social media link in profile.
+    #[allow(lint(public_entry))]
     public entry fun set_social(
         config: &AppConfig,
         profile: &mut Profile,
@@ -155,6 +159,7 @@ module chat_platform::profile {
     }
 
     /// Remove social media link in profile.
+    #[allow(lint(public_entry))]
     public entry fun remove_social(
         config: &AppConfig,
         profile: &mut Profile,
@@ -171,4 +176,15 @@ module chat_platform::profile {
     }
 
     /* Add more functions to set other dynamic fields in profile as needed in the future */ 
+    
+    /// Test Function
+    #[test_only]
+    public fun init_for_testing(ctx: &mut TxContext) {
+        let otw = new_profile(ctx);
+        init(otw, ctx);
+    }
+    #[test_only]
+    fun new_profile(_ctx: &mut TxContext): PROFILE {
+        PROFILE {}
+    }
 }

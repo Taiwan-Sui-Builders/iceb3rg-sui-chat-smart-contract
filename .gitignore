@@ -4,3 +4,8 @@ traces/*
 .coverage*
 .DS_Store
 .vscode/
+tests/ERROR_SCENARIOS.md
+.gitignore
+tests/TEST_PLAN.md
+.gitignore
+tests/README.md

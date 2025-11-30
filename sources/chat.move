@@ -66,6 +66,7 @@ module chat_platform::chat {
 
     // --- Main Functions ---
     /// Creates a new chat room.
+    #[allow(lint(public_entry))]
     public entry fun create_chat( 
         config: &AppConfig,
         user_index: &mut UserChatIndex,
@@ -108,6 +109,7 @@ module chat_platform::chat {
     }
 
     /// Join a public chat.
+    #[allow(lint(public_entry))]
     public entry fun join_chat( 
         config: &AppConfig,
         chat: &mut ChatRoom,
@@ -125,8 +127,9 @@ module chat_platform::chat {
         vector::push_back(&mut user_index.chat_ids, object::uid_to_inner(&chat.id));
     }
 
-    
-    public entry fun invite_to_chat( // Invite a user to an encrypted chat.
+    /// Invite a user to an encrypted chat.
+    #[allow(lint(public_entry))]
+    public entry fun invite_to_chat( 
         config: &AppConfig,
         chat: &mut ChatRoom,
         invitee_index: &mut UserChatIndex,
@@ -153,6 +156,7 @@ module chat_platform::chat {
     }
 
     /// Leave a chat room.
+    #[allow(lint(public_entry))]
     public entry fun leave_chat(
         config: &AppConfig,
         chat: &mut ChatRoom,
@@ -184,6 +188,7 @@ module chat_platform::chat {
     }
 
     /// Send a message.
+    #[allow(lint(public_entry))]
     public entry fun send_message( 
         config: &AppConfig,
         chat: &mut ChatRoom,
@@ -220,6 +225,7 @@ module chat_platform::chat {
     }
 
     /// Block a user.
+    #[allow(lint(public_entry))]
     public entry fun block_user(
         config: &AppConfig,
         user_index: &mut UserChatIndex,
@@ -236,6 +242,7 @@ module chat_platform::chat {
     }
 
     /// Unblock a user.
+    #[allow(lint(public_entry))]
     public entry fun unblock_user(
         config: &AppConfig,
         user_index: &mut UserChatIndex,
