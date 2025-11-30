@@ -102,21 +102,29 @@ module chat_platform::profile {
         transfer::transfer(profile, sender);
     }
 
-    /// Update mutable fields in profile struct (display name, avatar, public_key) of the profile.
+    /// Update profile information.
     #[allow(lint(public_entry))]
     public entry fun update_profile(
         config: &AppConfig,
         profile: &mut Profile,
-        display_name: String,
-        avatar_blob_id: String,
-        public_key: vector<u8>,
+        display_name: Option<String>,      
+        avatar_blob_id: Option<String>,    
+        public_key: Option<vector<u8>>,   
         _ctx: &mut TxContext
     ) {
         config::check_version(config);
-                
-        profile.display_name = display_name;
-        profile.avatar_blob_id = avatar_blob_id;
-        profile.public_key = public_key;
+        
+        if (option::is_some(&display_name)) {
+            profile.display_name = option::destroy_some(display_name);
+        };
+
+        if (option::is_some(&avatar_blob_id)) {
+            profile.avatar_blob_id = option::destroy_some(avatar_blob_id);
+        };
+
+        if (option::is_some(&public_key)) {
+            profile.public_key = option::destroy_some(public_key);
+        };
     }
 
     /// Set bio description in profile.
